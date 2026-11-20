@@ -44,3 +44,4 @@ See [checkpoint selection](docs/setup.md#choose-a-checkpoint) for commands.
 
 Intel XPU is supported for BF16 inference on Linux. Training and FP8r inference remain CUDA-only;
 see the [Intel XPU setup and usage notes](docs/setup.md#intel-xpu-inference).
+| [End-effector fine-tuning](examples/droid_ee50/README.md) | Fine-tune the pretrained end-effector (EE-50) heads on DROID's Cartesian poses |
