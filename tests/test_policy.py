@@ -64,6 +64,26 @@ def test_bf16_inference_validator_accepts_xpu_weights(monkeypatch):
     dit.validate_runtime_device()
 
 
+def test_prepare_inference_runs_eager_off_cuda():
+    def never(*_):
+        raise AssertionError("compiled off CUDA")
+
+    dit = SimpleNamespace(validate_runtime_device=lambda: None, _compiled_hot=None, compile_static=never)
+    vae = SimpleNamespace(module=SimpleNamespace(compile_encoder=never))
+    policy = SimpleNamespace(
+        config=SimpleNamespace(single_frame_encode=False, quantization="fp8r"),
+        dit=dit,
+        device=torch.device("xpu"),
+        video_vae=vae,
+        _inference_prepared=False,
+    )
+
+    with pytest.warns(UserWarning, match="running eager"), pytest.MonkeyPatch.context() as mp:
+        mp.setattr("flux_action.policy._released_inference_config", lambda config: True)
+        assert FluxActionPolicy.prepare_inference(policy, compile=True)
+    assert policy._inference_prepared
+
+
 def test_train_export_reload_predict_and_queue(batch, tmp_path):
     policy = make_policy().train()
     before = policy.dit.emb_in["action"].weight.detach().clone()

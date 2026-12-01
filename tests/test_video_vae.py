@@ -16,10 +16,8 @@
 import pytest
 import torch
 
-pytest.importorskip("natten")  # the VAE imports NATTEN; on CPU it runs NATTEN's flex-attention backend
-
-from flux_action.models import video_vae as vv  # noqa: E402
-from flux_action.models.runtime import random_init_  # noqa: E402
+from flux_action.models import video_vae as vv
+from flux_action.models.runtime import random_init_
 
 
 def natten_window(i: int, length: int, kernel: int, causal: bool) -> range:
@@ -41,6 +39,7 @@ def natten_window(i: int, length: int, kernel: int, causal: bool) -> range:
     ],
 )
 def test_torch_neighborhood_attention_matches_natten(shape, kernel, causal):
+    pytest.importorskip("natten")
     from natten.functional import na2d, na3d
 
     torch.manual_seed(0)

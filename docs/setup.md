@@ -39,8 +39,8 @@ uv pip install --python .venv/bin/python 'natten==0.21.6+torch2100cu128' -f http
 - `--extra serve` installs `websockets` and `msgpack` for [serving to RoboLab](#serve-to-robolab).
 - NATTEN is not part of `uv.lock` because its wheels are built per torch and CUDA version. Pick the
   wheel from [whl.natten.org](https://whl.natten.org/) whose suffix matches your installed torch
-  (`torch2100cu128` for torch 2.10.0 with CUDA 12.8). The video VAE uses neighborhood attention and
-  imports NATTEN when it is loaded, so every GPU workflow needs it.
+  (`torch2100cu128` for torch 2.10.0 with CUDA 12.8). The video VAE uses NATTEN neighborhood
+  attention on CUDA, so every CUDA workflow needs it; CPU and XPU use a built-in PyTorch path.
 
 If you run `uv sync` again, reinstall NATTEN afterwards: it is installed separately from the lockfile.
 Run the commands below from the repository root. Keep generated files under ignored `outputs/`.
